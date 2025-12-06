@@ -1,0 +1,31 @@
+<div class="container">
+  <div class="card-row">
+
+    <div class="card-header text-center">
+      {{ title }}
+    </div>
+
+    <div class="card-body d-flex gap-2">
+      <input #taskInput type="text" class="form-control">
+      <button (click)="addTask(taskInput.value)" class="btn btn-outline-primary">
+        Add Task
+      </button>
+    </div>
+
+    <div class="card-body">
+      <h2>My Current Task ({{ taskList.length }})</h2>
+
+      <ul>
+        <li class="d-flex justify-content-between my-2"
+            *ngFor="let task of taskList; let i = index">
+          {{ task }}
+          <button class="btn btn-outline-danger" (click)="deleteTask(i)">
+            Delete
+          </button>
+        </li>
+      </ul>
+
+    </div>
+
+  </div>
+</div>
